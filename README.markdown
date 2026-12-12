@@ -81,7 +81,6 @@ The project relies on the following external libraries, bundled within the repos
 - **[html2pdf.bundle.min.js](https://ekoopmans.github.io/html2pdf.js/)**: Converts HTML content to PDF format.
 - **[jsPDF](https://github.com/parallax/jsPDF)**: Core library for generating PDF documents.
 - **[KaTeX](https://katex.org/)**: Renders LaTeX mathematical expressions (`katex.min.js` and `katex.min.css`).
-- **[SVG.js](https://svgjs.dev/)**: Handles SVG graphics and diagrams (`svgjs` and `tex-svgjs`).
 
 These dependencies enable the extension’s core functionality and are included as minified files.
 

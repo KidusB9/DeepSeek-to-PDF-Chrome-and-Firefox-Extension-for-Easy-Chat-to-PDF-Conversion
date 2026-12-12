@@ -19,8 +19,6 @@
       "js": [
         "jspdf.min.js",
         "katex.min.js",
-        "svg.js",
-        "tex-svg.js",
         "html2canvas.min.js",
         "content.js"
       ],
