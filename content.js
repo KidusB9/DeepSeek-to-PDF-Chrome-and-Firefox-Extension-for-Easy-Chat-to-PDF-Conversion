@@ -23,6 +23,7 @@ class ChatToPDF {
     }
     this.isProcessing = true;
     this.updateProgress(0);
+    let tempContainer = null;
 
     try {
       // Detect the chat container
@@ -37,7 +38,7 @@ class ChatToPDF {
       this.updateProgress(20);
 
       // Create a temporary container for rendering
-      const tempContainer = document.createElement('div');
+      tempContainer = document.createElement('div');
       tempContainer.style.position = 'absolute';
       tempContainer.style.left = '-9999px'; // Offscreen
       tempContainer.style.width = '1000px'; // Arbitrary width, scaled later
@@ -51,14 +52,15 @@ class ChatToPDF {
       // Create PDF with proper layout
       await this.createPDF(tempContainer);
       this.updateProgress(100);
-
-      // Clean up
-      document.body.removeChild(tempContainer);
       alert('Chat history saved successfully!');
     } catch (error) {
       console.error('Error generating PDF:', error);
       alert('Failed to generate PDF. Check console for details.');
     } finally {
+      // Remove the off-screen copy of the chat whether or not the export worked
+      if (tempContainer && tempContainer.parentNode) {
+        tempContainer.parentNode.removeChild(tempContainer);
+      }
       this.isProcessing = false;
       if (this.downloadButton) {
         this.downloadButton.textContent = 'Download Chat as PDF';
