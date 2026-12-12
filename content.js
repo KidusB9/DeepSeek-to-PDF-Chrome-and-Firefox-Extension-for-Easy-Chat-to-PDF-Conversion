@@ -375,32 +375,14 @@ class ChatToPDF {
     document.head.appendChild(link);
     console.log('KaTeX CSS injected');
 
-    const katexJsUrl = chrome.runtime.getURL('katex.min.js');
-    fetch(katexJsUrl)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error(`Failed to fetch katex.min.js: ${response.status}`);
-        }
-        return response.text();
-      })
-      .then(scriptText => {
-        const script = document.createElement('script');
-        script.textContent = scriptText;
-        document.body.appendChild(script);
-        setTimeout(() => {
-          if (window.katex) {
-            console.log('KaTeX loaded successfully! Version:', window.katex.version);
-            this.injectButton();
-          } else {
-            console.error('KaTeX failed to initialize');
-            alert('KaTeX failed to load. Check console.');
-          }
-        }, 500);
-      })
-      .catch(error => {
-        console.error('Error loading KaTeX:', error);
-        alert('Failed to load KaTeX. Check console.');
-      });
+    // katex.min.js is already loaded into this content script by the manifest,
+    // so there is no need to fetch it again and inject a copy into the page.
+    if (window.katex) {
+      console.log('KaTeX loaded. Version:', window.katex.version);
+    } else {
+      console.error('KaTeX is not available; only the plain-text export will work.');
+    }
+    this.injectButton();
   }
 }
 
