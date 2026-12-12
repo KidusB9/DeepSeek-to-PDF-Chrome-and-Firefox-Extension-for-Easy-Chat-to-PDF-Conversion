@@ -4,8 +4,7 @@
   "version": "2.0",
   "description": "Premium Deepseek Conversation Exporter",
   "permissions": [
-    "activeTab",
-    "scripting"
+    "activeTab"
   ],
   "action": {
     "default_icon": {
@@ -34,13 +33,9 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "icon16.png",
-        "icon48.png",
-        "icon128.png",
-        "katex.min.js",
         "katex.min.css"
       ],
-      "matches": ["<all_urls>"]
+      "matches": ["*://*.deepseek.com/*"]
     }
   ],
   "content_security_policy": {
