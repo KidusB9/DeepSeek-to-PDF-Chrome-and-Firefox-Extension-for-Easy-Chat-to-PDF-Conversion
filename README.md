@@ -77,7 +77,6 @@ After installation, using the extension is straightforward:
 The project relies on the following external libraries, bundled within the repository:
 
 - **[html2canvas](https://html2canvas.hertzen.com/)**: Captures HTML elements as canvas images for PDF inclusion.
-- **[html2pdf.bundle.min.js](https://ekoopmans.github.io/html2pdf.js/)**: Converts HTML content to PDF format.
 - **[jsPDF](https://github.com/parallax/jsPDF)**: Core library for generating PDF documents.
 - **[KaTeX](https://katex.org/)**: Renders LaTeX mathematical expressions (`katex.min.js` and `katex.min.css`).
 
