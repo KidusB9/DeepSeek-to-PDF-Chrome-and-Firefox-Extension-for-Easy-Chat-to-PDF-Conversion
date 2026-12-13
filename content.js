@@ -91,12 +91,14 @@ class ChatToPDF {
     const mathElements = element.querySelectorAll('span, div');
     for (const el of mathElements) {
       const text = el.textContent.trim();
-      if ((text.startsWith('$') && text.endsWith('$')) || (text.startsWith('$$') && text.endsWith('$$'))) {
-        const math = text.startsWith('$$') ? text.slice(2, -2) : text.slice(1, -1);
+      const isDisplay = text.length > 4 && text.startsWith('$$') && text.endsWith('$$');
+      const isInline = !isDisplay && text.length > 2 && text.startsWith('$') && text.endsWith('$');
+      if (isDisplay || isInline) {
+        const math = isDisplay ? text.slice(2, -2) : text.slice(1, -1);
         try {
           window.katex.render(math, el, {
             throwOnError: false,
-            displayMode: false // Inline rendering
+            displayMode: isDisplay // $$...$$ is a centred block, $...$ stays inline
           });
         } catch (error) {
           console.error('KaTeX render failed:', error);
